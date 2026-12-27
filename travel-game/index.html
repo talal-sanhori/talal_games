@@ -14,7 +14,12 @@
 <style>
 :root{--navy:#0b2540;--teal:#0f6b7a;--amber:#ffb020;--red:#c8342c;--paper:#f6efdd}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;min-height:100vh;font-family:'Cairo','Segoe UI',Tahoma,sans-serif;background:radial-gradient(circle at 50% 0%,#12415e 0%,var(--navy) 60%,#07182a 100%);color:#fff;padding:14px 12px 28px}
+body{margin:0;min-height:100vh;font-family:'Cairo','Segoe UI',Tahoma,sans-serif;background:radial-gradient(circle at 50% 0%,#12415e 0%,var(--navy) 60%,#07182a 100%);color:#fff;padding:14px 12px 28px;transition:background .6s}
+body.t1{background:radial-gradient(circle at 50% 0%,#8a5a00 0%,#3a2500 55%,#120b00 100%)}
+body.t2{background:radial-gradient(circle at 50% 0%,#0f6b7a 0%,#0a3a45 55%,#04202a 100%)}
+body.t3{background:radial-gradient(circle at 50% 0%,#4a2b7a 0%,#241040 55%,#0d0520 100%)}
+body.t4{background:radial-gradient(circle at 50% 0%,#155e3a 0%,#0a3522 55%,#031a10 100%)}
+body.tc{background:radial-gradient(circle at 50% 0%,#164a68 0%,#0b2540 60%,#061421 100%)}
 .wrap{max-width:540px;margin:0 auto}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .title{font-size:19px;font-weight:900;color:var(--amber)}
@@ -24,6 +29,8 @@ body{margin:0;min-height:100vh;font-family:'Cairo','Segoe UI',Tahoma,sans-serif;
 .bar{background:linear-gradient(90deg,var(--amber),#ff8a00);height:10px;border-radius:10px;width:0%;transition:width .3s;margin-inline-start:auto}
 .step-tag{font-size:13px;color:#9fd8e8;text-align:center;margin-bottom:8px;font-weight:700}
 .card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:16px;text-align:center}
+.pop{animation:pop .35s cubic-bezier(.2,1.4,.5,1)}
+@keyframes pop{0%{opacity:0;transform:scale(.86) translateY(10px)}100%{opacity:1;transform:scale(1) translateY(0)}}
 .emoji{font-size:52px;animation:float 2.6s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .q{font-size:19px;font-weight:800;line-height:1.7;margin-top:6px}
@@ -46,7 +53,7 @@ button.opt:disabled{opacity:.85}
 .small{font-size:13px;color:#cfe6f5}
 footer{text-align:center;margin-top:16px;font-size:12px;color:#9bbfd6}
 footer a{color:#cfe6f5}
-.scene{background:linear-gradient(180deg,#0e3348 0%,#0a2233 100%);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:14px;position:relative;overflow:hidden;margin-bottom:12px}
+.scene{background:linear-gradient(180deg,#0e3348 0%,#0a2233 100%);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:14px;position:relative;overflow:hidden;margin-bottom:12px;animation:pop .35s cubic-bezier(.2,1.4,.5,1)}
 .characters{display:flex;justify-content:space-between;align-items:flex-end;height:150px;position:relative;z-index:2}
 .char{width:46%;text-align:center}
 .char svg{width:100%;max-width:150px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
@@ -58,6 +65,10 @@ footer a{color:#cfe6f5}
 @keyframes stamp{0%{opacity:0;transform:scale(2.4) rotate(-18deg)}60%{opacity:1;transform:scale(.92) rotate(-11deg)}80%{transform:scale(1.06) rotate(-11deg)}100%{opacity:1;transform:scale(1) rotate(-11deg)}}
 .shake{animation:shk .3s}
 @keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99;background:rgba(4,12,22,.82);backdrop-filter:blur(4px);animation:splashIn .5s ease-out}
+.splash .big{font-size:80px}
+.splash h2{font-size:22px;margin:8px 0 0;color:var(--amber)}
+@keyframes splashIn{0%{opacity:0;transform:scale(1.2)}100%{opacity:1;transform:scale(1)}}
 </style>
 </head>
 <body>
@@ -75,21 +86,26 @@ footer a{color:#cfe6f5}
 </div>
 
 <script>
-var RUN = JSON.parse(localStorage.getItem('travelRun')||'null') || {yellow:0,red:0,traps:[],weight:0,fromHotel:false,hand:'',friend:'',bag:[],cls:'',intl:false,packedBy:'',gift:'',late:false};
+var RUN = JSON.parse(localStorage.getItem('travelRun')||'null') || {yellow:0,red:0,traps:[],weight:0,fromHotel:false,hand:'',friend:'',bag:[],cls:'',intl:false,packedBy:'',gift:'',late:false,delegated:false};
 var HEARTS = Number(localStorage.getItem('travelHearts')||3);
 var SCORE = Number(localStorage.getItem('travelScore')||0);
 var BEST = Number(localStorage.getItem('travelBest')||0);
 function saveRun(){ localStorage.setItem('travelRun', JSON.stringify(RUN)); }
 function saveScore(){ localStorage.setItem('travelHearts', String(HEARTS)); localStorage.setItem('travelScore', String(SCORE)); if(SCORE>BEST){ BEST=SCORE; localStorage.setItem('travelBest',String(BEST)); } }
-
 function calcArrival(km, transport, leaveH){ var v={car:35,taxi:30,bus:20,rickshaw:15}[transport]||30; var mins=Math.round(km/v*60); return leaveH*60-mins; }
+var ERRORS=['الاسم في التذكرة ناقص حرف','التذكرة طلعت بدون عفش (شنطة مدفوعة)','التاريخ قبل يوم من الرحلة','الدرجة عادية وإنت فاكرها أولى'];
+function randErr(){ return ERRORS[Math.floor(Math.random()*ERRORS.length)]; }
 
 var STAGES = [
- // ---------- الخطوة 1: التذكرة ----------
  { tag:'الخطوة 1: شراء التذكرة', type:'single', e:'🎫', q:'حتقطع تذكرتك كيف؟', o:[
-   {t:'براي من التطبيق وجوازي قدامي', ok:true},
-   {t:'كلفت زول وقلت ليهو اسمي بالتلفون', ok:false, w:1, trap:'الاسم اتكتب من السمع — قد لا يطابق الجواز'},
-   {t:'ناس المراسم بدون صورة جواز', ok:false, w:1, trap:'ناس المراسم كتبوا الاسم من عندهم'}]},
+   {t:'براي من التطبيق وجوازي قدامي', ok:true, set:function(){RUN.delegated=false;}},
+   {t:'كلفت زول وقلت ليهو اسمي بالتلفون', ok:false, w:1, trap:'الاسم اتكتب من السمع — قد لا يطابق الجواز', set:function(){RUN.delegated=true;}},
+   {t:'كلفت زول يحجز لي', ok:true, set:function(){RUN.delegated=true;}},
+   {t:'ناس المراسم بدون صورة جواز', ok:false, w:1, trap:'ناس المراسم كتبوا الاسم من عندهم', set:function(){RUN.delegated=false;}}]},
+ { tag:'الخطوة 1: شراء التذكرة', type:'single', e:'📞', q:'قلت ليهو شنو بالضبط؟', showIf:function(){return RUN.delegated;}, o:[
+   {t:'اديتو صورة الجواز وقلت ليهو الدرجة والتاريخ والعفش', ok:true, set:function(){ SCORE+=5; saveScore(); }},
+   {t:'قلت ليهو احجز لي بس وهو بيتصرف', ok:false, w:1, trap:'كلفت زول بدون تفاصيل — الغلطات جت من عندو', set:function(){ RUN.traps.push(randErr()); }},
+   {t:'ما قلت ليهو حاجة، هو عارف براهو', ok:false, w:2, trap:'ما حددت ليهو شي — الغلطات جت من عندو', set:function(){ RUN.traps.push(randErr()); RUN.traps.push(randErr()); }}]},
  { tag:'الخطوة 1: شراء التذكرة', type:'single', e:'🎟️', q:'درجتك شنو؟', o:[
    {t:'عادية', ok:true, set:function(){RUN.cls='economy';}},
    {t:'أولى', ok:true, set:function(){RUN.cls='business';}},
@@ -108,8 +124,6 @@ var STAGES = [
  { tag:'الخطوة 1: شراء التذكرة', type:'single', e:'🌙', q:'رحلتك الساعة 00:30 يوم 15 — تمشي المطار متين؟', o:[
    {t:'ليلة 14، قبل نص الليل', ok:true},
    {t:'يوم 15 بالليل', ok:false, w:1, trap:'00:30 يوم 15 = ليلة 14'}]},
-
- // ---------- الخطوة 2: توضيب الشنطة ----------
  { tag:'الخطوة 2: توضيب الشنطة', type:'single', e:'🏨', q:'قبل التوضيب: أنت قاعد وين؟', o:[
    {t:'في البيت', ok:true, set:function(){ RUN.fromHotel=false; }},
    {t:'في فندق', ok:true, set:function(){ RUN.fromHotel=true; }}]},
@@ -137,16 +151,12 @@ var STAGES = [
    {t:'كيس شفاف فيه مسدس لعبة وأخده معاي للطيارة', ok:false, w:1, trap:'مسدس لعبة في المحمولة = إنذار في الجهاز', set:function(){ RUN.safeBag=false; }},
    {t:'كيس غير شفاف فيه عصير كبير', ok:false, w:1, trap:'كيس غير شفاف وعصير كبير', set:function(){ RUN.safeBag=false; }},
    {t:'سكين صغيرة في الشنطة الصغيرة', ok:false, w:1, trap:'سكين صغيرة في الشنطة الصغيرة (مكانها تحت)', set:function(){ RUN.safeBag=false; }}]},
-
- // ---------- الخطوة 3: الطلعة من الباب ----------
  { tag:'الخطوة 3: الطلعة من الباب', type:'single', e:'🚪', q:'وانت طالع، شايل شنو في يدك؟', o:[
    {t:'تلفوني ومفاتيحي', ok:true, set:function(){ RUN.hand='phone'; }},
    {t:'الشنطة الصغيرة', ok:true, set:function(){ RUN.hand='smallbag'; }},
    {t:'كيس', ok:true, set:function(){ RUN.hand='bag'; }},
    {t:'لا شيء — يدي فاضية', ok:true, set:function(){ RUN.hand='empty'; }},
    {t:'الشنطة الصغيرة وكيس زيادة', ok:false, w:1, trap:'شلت حاجتين في اليد والمسموح واحدة', set:function(){ RUN.hand='both'; }}]},
-
- // ---------- الخطوة 4: المشوار للمطار ----------
  { tag:'الخطوة 4: المشوار للمطار', type:'single', e:'🛣️', q:'المسافة للمطار كم؟', o:[
    {t:'5 كيلو', ok:true, set:function(){RUN.km=5;}},
    {t:'15 كيلو', ok:true, set:function(){RUN.km=15;}},
@@ -158,10 +168,10 @@ var STAGES = [
    {t:'حافلة', ok:true, set:function(){RUN.tr='bus';}},
    {t:'ركشة', ok:true, set:function(){RUN.tr='rickshaw';}}]},
  { tag:'الخطوة 4: المشوار للمطار', type:'single', e:'⏰', q:'طلعت من البيت قبل الرحلة بكم ساعة؟', o:[
-   {t:'ساعة واحدة', ok:false, w:1, trap:'طلعت متأخر — ما وصلت في وقت قفل الكاونتر', set:function(){RUN.leaveH=1; RUN.late=calcArrival(RUN.km||30, RUN.tr||'taxi', 1) < (RUN.intl?60:45); if(RUN.late) RUN.traps.push('وصلت المطار قبل الرحلة بـ '+calcArrival(RUN.km||30,RUN.tr||'taxi',1)+' دقيقة فقط — المطلوب '+(RUN.intl?60:45)+' دقيقة'); }},
-   {t:'ساعتين', ok:true, set:function(){RUN.leaveH=2; RUN.late=false;}},
-   {t:'ثلاث ساعات', ok:true, set:function(){RUN.leaveH=3; RUN.late=false;}},
-   {t:'أربع ساعات', ok:true, set:function(){RUN.leaveH=4; RUN.late=false;}}]}
+   {t:'ساعة واحدة', ok:false, w:1, trap:'طلعت متأخر — ما وصلت في وقت قفل الكاونتر', set:function(){RUN.leaveH=1; var m=calcArrival(RUN.km||30,RUN.tr||'taxi',1); if(m < (RUN.intl?60:45)) RUN.traps.push('وصلت المطار قبل الرحلة بـ '+m+' دقيقة فقط — المطلوب '+(RUN.intl?60:45)+' دقيقة');}},
+   {t:'ساعتين', ok:true, set:function(){RUN.leaveH=2;}},
+   {t:'ثلاث ساعات', ok:true, set:function(){RUN.leaveH=3;}},
+   {t:'أربع ساعات', ok:true, set:function(){RUN.leaveH=4;}}]}
 ];
 
 var OFFICER_SVG='<svg viewBox="0 0 120 130"><rect x="18" y="96" width="84" height="34" rx="10" fill="#1b4a63"/><rect x="26" y="104" width="68" height="8" rx="3" fill="#ffb020"/><circle cx="60" cy="56" r="30" fill="#e8b98a"/><path d="M30 44 q30 -26 60 0 v-8 q-30 -22 -60 0z" fill="#16324a"/><rect x="28" y="42" width="64" height="10" rx="5" fill="#16324a"/><rect x="42" y="60" width="14" height="4" rx="2" fill="#22323f"/><rect x="64" y="60" width="14" height="4" rx="2" fill="#22323f"/><path d="M50 76 q10 8 20 0" stroke="#7a3b2b" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
@@ -170,23 +180,40 @@ var PASSENGER_SVG='<svg viewBox="0 0 120 130"><rect x="20" y="100" width="80" he
 function scene(html){ document.getElementById('scene').innerHTML=html; }
 function clearScene(){ document.getElementById('scene').innerHTML=''; }
 
-var idx=0, selected=[], busy=false, phase='stages';
+var idx=0, selected=[], busy=false, lastTag='';
+function nextStageIdx(from){ var k=from; while(k<STAGES.length && STAGES[k].showIf && !STAGES[k].showIf()) k++; return k; }
+
+function setTheme(tag){
+  var t=''; if(tag.indexOf('الخطوة 1')>=0) t='t1'; else if(tag.indexOf('الخطوة 2')>=0) t='t2'; else if(tag.indexOf('الخطوة 3')>=0) t='t3'; else if(tag.indexOf('الخطوة 4')>=0) t='t4';
+  document.body.className=t;
+}
+
+function splash(txt, emoji){
+  var d=document.createElement('div'); d.className='splash';
+  d.innerHTML='<div class="big">'+emoji+'</div><h2>'+txt+'</h2>';
+  document.body.appendChild(d);
+  beep(520,.12); setTimeout(function(){ beep(780,.16); },140);
+  setTimeout(function(){ d.style.transition='opacity .4s'; d.style.opacity='0'; setTimeout(function(){ d.remove(); },420); }, 1200);
+}
 
 function render(){
   document.getElementById('score').innerText=SCORE;
   document.getElementById('best').innerText=BEST;
   document.getElementById('hearts').innerText='❤️'.repeat(Math.max(HEARTS,0))+'🖤'.repeat(Math.max(3-HEARTS,0));
-  document.getElementById('bar').style.width=((idx/STAGES.length)*100)+'%';
-  document.getElementById('stage').innerText=Math.min(Math.floor(idx/STAGES.length*4)+1,4);
+  document.getElementById('bar').style.width=((idx/Math.max(STAGES.length-1,1))*100)+'%';
   if(HEARTS<=0){ return gameOver(); }
   if(idx>=STAGES.length){ return startCounter(); }
-  clearScene(); document.getElementById('qcard').style.display='block';
+
   var s=STAGES[idx];
+  if(s.tag!==lastTag){ lastTag=s.tag; setTheme(s.tag); splash(s.tag.replace('الخطوة ','').replace(/^\d+:/,''), s.e); }
+  document.getElementById('stage').innerText=(s.tag.match(/\d+/)||[1])[0];
+  clearScene(); document.getElementById('qcard').style.display='block';
   document.getElementById('tag').innerText=s.tag;
   document.getElementById('emoji').innerText=s.e;
   document.getElementById('q').innerText=s.q;
   document.getElementById('hint').innerText=s.hint||'';
   document.getElementById('note').innerText='';
+  var qc=document.getElementById('qcard'); qc.classList.remove('pop'); void qc.offsetWidth; qc.classList.add('pop');
   var box=document.getElementById('choices'); box.innerHTML='';
   selected=[]; busy=false;
   if(s.type==='single'){
@@ -199,13 +226,15 @@ function render(){
   }
 }
 
+function advance(){ idx=nextStageIdx(idx+1); render(); }
+
 function pickSingle(o,btn){
   if(busy) return; busy=true;
   var btns=document.querySelectorAll('button.opt'); for(var k=0;k<btns.length;k++) btns[k].disabled=true;
   if(o.set) o.set();
   if(o.ok){ beep(760,.08); } else { RUN.yellow += (o.w||1); RUN.traps.push(o.trap||o.t); beep(300,.12); }
   saveRun(); document.getElementById('note').innerText='سُجّل ✓';
-  setTimeout(function(){ idx++; render(); }, 650);
+  setTimeout(advance, 650);
 }
 function toggleItem(k,btn){ var pos=selected.indexOf(k); if(pos>=0){ selected.splice(pos,1); btn.classList.remove('on'); } else { selected.push(k); btn.classList.add('on'); } }
 function confirmMulti(){
@@ -213,24 +242,24 @@ function confirmMulti(){
   var s=STAGES[idx];
   selected.forEach(function(k){ var o=s.o[k]; if(o.bag) RUN.bag.push(o.t); if(typeof o.kg==='number') RUN.weight += o.kg; if(!o.ok){ RUN.yellow += (o.w||1); RUN.traps.push(o.trap||o.t); } });
   saveRun(); beep(700,.08); document.getElementById('note').innerText='سُجّل ✓';
-  setTimeout(function(){ idx++; render(); }, 650);
+  setTimeout(advance, 650);
 }
 
-/* ================= الخطوة 5: الكاونتر ================= */
 var CQ=[], ci=0;
 function startCounter(){
-  phase='counter';
+  document.body.className='tc';
   document.getElementById('qcard').style.display='none';
   document.getElementById('choices').innerHTML='';
   document.getElementById('note').innerText='';
-  document.getElementById('tag').innerText='الخطوة النهائية: الكاونتر';
+  document.getElementById('tag').innerText='المحطة الأخيرة: الكاونتر';
   document.getElementById('bar').style.width='100%';
   document.getElementById('stage').innerText='5';
+  splash('المحطة الأخيرة: الكاونتر','🛂');
   CQ=[];
   for(var i=0;i<RUN.traps.length;i++){ CQ.push({type:'trap', text:RUN.traps[i]}); }
   if(RUN.weight>23){ CQ.push({type:'weight', text:'وزن شنطتك '+RUN.weight.toFixed(1)+' كغ — الزايد '+(RUN.weight-23).toFixed(1)+' كغ'}); }
   if(CQ.length===0){ CQ.push({type:'clean', text:'كل شي تمام — ما في ملاحظات'}); }
-  ci=0; showCounter();
+  ci=0; setTimeout(showCounter, 1200);
 }
 
 function officeScene(speech, stamp){
@@ -300,8 +329,8 @@ function gameOver(){
 }
 function restart(){
   localStorage.removeItem('travelRun'); localStorage.removeItem('travelHearts'); localStorage.removeItem('travelScore');
-  RUN={yellow:0,red:0,traps:[],weight:0,fromHotel:false,hand:'',friend:'',bag:[],cls:'',intl:false,packedBy:'',gift:'',late:false};
-  HEARTS=3; SCORE=0; idx=0; phase='stages';
+  RUN={yellow:0,red:0,traps:[],weight:0,fromHotel:false,hand:'',friend:'',bag:[],cls:'',intl:false,packedBy:'',gift:'',late:false,delegated:false};
+  HEARTS=3; SCORE=0; idx=0; lastTag='';
   document.getElementById('end').style.display='none';
   document.getElementById('qcard').style.display='block';
   render();
@@ -313,6 +342,7 @@ function shareScore(){
 var audioCtx=null;
 function beep(f,d){ try{ if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state==='suspended') audioCtx.resume(); var o=audioCtx.createOscillator(), g=audioCtx.createGain(); o.connect(g); g.connect(audioCtx.destination); o.frequency.value=f; g.gain.value=.1; o.start(); o.stop(audioCtx.currentTime+d); }catch(e){} }
 
+idx=nextStageIdx(0);
 render();
 fetch('https://abacus.jasoncameron.dev/hit/talal-sanhori-games/travel-plays').catch(function(){});
 </script>
