@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ألعاب طلال 🎮 — ألعاب مجانية بالمتصفح</title>
-<meta name="description" content="ألعاب مجانية تلعبها فوراً بالمتصفح بدون تحميل ولا تسجيل: لغز اليوم، لغز الكتل، رتب الألوان، قشر البطاطس، تخمين الرقم.">
+<meta name="description" content="ألعاب وأدوات مجانية تلعبها فوراً بالمتصفح بدون تحميل ولا تسجيل: لعبة المسافر، لغز اليوم، لغز الكتل، رتب الألوان، قشر البطاطس، تخمين الرقم، مولّد الشهادات.">
 <meta property="og:title" content="ألعاب طلال 🎮">
 <meta property="og:description" content="ألعاب مجانية بالمتصفح — بدون تحميل ولا تسجيل">
 <meta property="og:type" content="website">
@@ -12,9 +12,7 @@
 <meta property="og:locale" content="ar_SA">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#0d0620">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><text y='.9em' font-size='90'>🎮</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -23,7 +21,6 @@ a{color:inherit}
 .nav{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 2px;font-size:15px;font-weight:700}
 .nav .brand{font-weight:900;font-size:18px;color:#ffd84d}
 .nav a{text-decoration:none;color:#c8d2f5;margin-inline-start:14px}
-.nav a:hover{color:#fff}
 header{padding:18px 0 20px}
 h1{font-size:34px;margin:0 0 6px;color:#ffd84d;text-shadow:0 0 22px rgba(255,216,77,.45)}
 .sub{color:#cfd6ff;font-size:16px;line-height:1.7;max-width:520px;margin:0 auto}
@@ -46,6 +43,8 @@ h1{font-size:34px;margin:0 0 6px;color:#ffd84d;text-shadow:0 0 22px rgba(255,216
 .thumb.purple{background:linear-gradient(135deg,#2a1060,#5b2bb0)}
 .thumb.teal{background:linear-gradient(135deg,#00343d,#00707f)}
 .thumb.blue{background:linear-gradient(135deg,#05204a,#0b4c99)}
+.thumb.sky{background:linear-gradient(135deg,#0b2540,#0f6b7a)}
+.thumb.red{background:linear-gradient(135deg,#3a0b0b,#8a1f1f)}
 .share{margin:28px auto 0;max-width:760px}
 .share h3{font-size:16px;color:#ffd84d;margin:0 0 10px}
 .share button{border:none;cursor:pointer;border-radius:999px;padding:12px 22px;font-weight:800;font-size:15px;margin:5px;color:#fff;background:#25d366;font-family:inherit}
@@ -58,14 +57,18 @@ footer a{color:#93a2c9}
 <body>
 <div class="nav">
   <div class="brand">🎮 ألعاب طلال</div>
-  <div><a href="./">الألعاب</a><a href="remote-jobs/">وظائف عن بعد</a></div>
+  <div><a href="./">الألعاب</a><a href="remote-jobs/">وظائف عن بعد</a><a href="certificate/">مولد الشهادات</a></div>
 </div>
 <header>
   <h1>ألعاب طلال</h1>
-  <div class="sub">ألعاب والغاز مجانية تلعبها فوراً بالمتصفح — بدون تحميل ولا تسجيل</div>
-  <div class="chips"><span>🎮 5 ألعاب</span><span>👀 <span id="views">...</span> زائر</span><span>📱 تشتغل على الموبايل</span></div>
+  <div class="sub">ألعاب والغاز وأدوات مجانية تلعبها فوراً بالمتصفح — بدون تحميل ولا تسجيل</div>
+  <div class="chips"><span>🎮 7 ألعاب</span><span>👀 <span id="views">...</span> زائر</span><span>📱 تشتغل على الموبايل</span></div>
 </header>
 <div class="grid">
+  <a class="card" href="travel-game/">
+    <div class="thumb sky"><span class="badge new">جديد</span>✈️</div>
+    <div class="body"><h2>لعبة المسافر</h2><p>من التذكرة للتوضيب للكاونتر — كل اختيار يتسجل، والحساب عند الموظف!</p><span class="play">العب الآن</span></div>
+  </a>
   <a class="card" href="https://talal-sanhori.github.io/riddles/">
     <div class="thumb gold"><span class="badge">يومي</span>🧠</div>
     <div class="body"><h2>لغز اليوم</h2><p>لغز ذكاء جديد كل يوم — تقدر تحله؟ شاركه وتحدى أصحابك!</p><span class="play">العب الآن</span></div>
@@ -86,8 +89,12 @@ footer a{color:#93a2c9}
     <div class="thumb pink">🎯</div>
     <div class="body"><h2>تخمين الرقم</h2><p>فكرت في رقم من 1 لـ 10.. تقدر تجيبه في كم محاولة؟</p><span class="play">العب الآن</span></div>
   </a>
+  <a class="card" href="certificate/">
+    <div class="thumb red"><span class="badge new">جديد</span>🎓</div>
+    <div class="body"><h2>مولّد الشهادات</h2><p>5 قوالب شهادات عربية — اكتب الاسم وحمّل شهادتك PNG فوراً.</p><span class="play">اصنع شهادة</span></div>
+  </a>
   <a class="card" href="remote-jobs/">
-    <div class="thumb blue"><span class="badge new">جديد</span>🌍</div>
+    <div class="thumb blue">🌍</div>
     <div class="body"><h2>وظائف عن بعد</h2><p>20 موقعاً مختاراً للعمل عن بعد — منظمات الأمم المتحدة، برمجة، فريلانس.</p><span class="play">شوف الدليل</span></div>
   </a>
 </div>
