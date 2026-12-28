@@ -101,9 +101,8 @@ var ERRORS=['الاسم في التذكرة ناقص حرف','التذكرة ط�
 function randErr(){ return ERRORS[Math.floor(Math.random()*ERRORS.length)]; }
 
 var STAGES = [
- { tag:'الخطوة 1: شراء التذكرة', type:'single', e:'🎫', q:'حتقطع تذكرتك كيف؟', o:[
+ { tag:'الخطوة 1: شراء التذكرة', type:'single', e:'🎫', q:'كيف حتقطع تذكرتك؟', o:[
    {t:'براي من التطبيق وجوازي قدامي', ok:true, set:function(){RUN.delegated=false;}},
-   {t:'كلفت زول وقلت ليهو اسمي بالتلفون', ok:false, w:1, trap:'الاسم اتكتب من السمع — قد لا يطابق الجواز', set:function(){RUN.delegated=true;}},
    {t:'كلفت زول يحجز لي', ok:true, set:function(){RUN.delegated=true;}},
    {t:'ناس المراسم بدون صورة جواز', ok:false, w:1, trap:'ناس المراسم كتبوا الاسم من عندهم', set:function(){RUN.delegated=false;}}]},
  { tag:'الخطوة 1: شراء التذكرة', type:'single', e:'📞', q:'قلت ليهو شنو بالضبط؟', showIf:function(){return RUN.delegated;}, o:[
