@@ -28,7 +28,7 @@ body.ts{background:radial-gradient(circle at 50% 0%,#7a1f1f 0%,#3a0c0c 55%,#1503
 .hud{display:flex;gap:8px;justify-content:space-between;font-size:13px;font-weight:700;color:#cfe6f5;margin-bottom:6px}
 .barBox{background:rgba(255,255,255,.18);border-radius:10px;height:10px;margin-bottom:12px;overflow:hidden}
 .bar{background:linear-gradient(90deg,var(--amber),#ff8a00);height:10px;border-radius:10px;width:0%;transition:width .3s;margin-inline-start:auto}
-.step-tag{font-size:13px;color:#9fd8e8;text-align:center;margin-bottom:8px;font-weight:700}
+.step-tag{font-size:13px;color:#9fd8e8;text-align:center;margin-bottom:8px;font-weight:700;max-width:340px;margin-inline:auto}
 .card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:16px;text-align:center}
 .pop{animation:pop .35s cubic-bezier(.2,1.4,.5,1)}
 @keyframes pop{0%{opacity:0;transform:scale(.86) translateY(10px)}100%{opacity:1;transform:scale(1) translateY(0)}}
@@ -134,7 +134,7 @@ var STAGES = [
    {t:'أنا بنفسي', ok:true, set:function(){RUN.packedBy='self';}},
    {t:'زول وأنا شايف', ok:true, set:function(){RUN.packedBy='watched';}},
    {t:'وضبوها وأنا ما موجود', ok:false, w:1, trap:'حد وضب شنطتك وإنت ما موجود — ممكن يدخل حاجة بدون علمك', set:function(){RUN.packedBy='absent';}}]},
- { tag:'الخطوة 2: توضيب الشنطة', type:'multi', e:'🧳', q:'شنو تحط في الشنطة الكبيرة (اللي تمشي تحت)؟', hint:'اختار اللي تبيه — الوزن ما نعرضه ليك هنا', o:[
+ { tag:'الخطوة 2: توضيب الشنطة', type:'multi', e:'🧳', q:'شنو تحط في الشنطة الكبيرة (اللي تتشحن تحت في الطيارة)؟', hint:'اختار اللي تبيه — الوزن ما نعرضه ليك هنا', o:[
    {t:'جلابية وبدلة وهدوم شتاء', kg:4.5, ok:true, bag:true},
    {t:'عطر كبير 200 مل', kg:0.4, ok:true, bag:true},
    {t:'عصير 1 لتر', kg:1.1, ok:true, bag:true},
@@ -343,7 +343,6 @@ function counterDone(){
   e.innerHTML='<div class="big">🛂✅</div><h2>عدّيت الكاونتر!</h2><p class="small">الخطوة الجاية: صالة السلامة 🛎️</p><div class="actions"><button class="next" onclick="startScreen()">🛎️ صالة السلامة</button></div>';
   beep(880,.15);
 }
-
 function startScreen(){
   document.getElementById('end').style.display='none';
   ACT=SCREEN; idx=0; lastTag='';
