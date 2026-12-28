@@ -39,6 +39,12 @@ body.ts{background:radial-gradient(circle at 50% 0%,#7a1f1f 0%,#3a0c0c 55%,#1503
 button.opt{display:block;width:100%;padding:15px;margin-top:10px;font-size:16px;font-weight:700;border:none;border-radius:16px;background:var(--paper);color:#123;text-align:right;font-family:inherit;box-shadow:0 5px 0 #00000035;transition:transform .08s}
 button.opt:active{transform:translateY(3px);box-shadow:0 2px 0 #00000035}
 button.opt:disabled{opacity:.85}
+.item{display:block;width:100%;text-align:right;padding:12px 14px;margin-top:8px;border-radius:14px;background:var(--paper);color:#123;border:2px solid transparent;font-family:inherit;font-size:15px;font-weight:700;box-shadow:0 5px 0 #00000035;transition:all .15s}
+.item .kg{font-size:12px;color:#5b7b93;font-weight:400;display:block}
+.item.on{border-color:#1c7a3f;background:#d6f8dd;box-shadow:0 0 0 3px rgba(37,211,102,.35);color:#0b3d1f}
+.item.on .kg{color:#1c7a3f}
+.item.on:before{content:'✅ ';font-weight:900}
+.continue{margin-top:14px;width:100%;padding:14px;border:none;border-radius:16px;font-size:17px;font-weight:900;font-family:inherit;background:linear-gradient(135deg,var(--amber),#ff8a00);color:#3a2400;cursor:pointer;box-shadow:0 5px 0 #00000035}
 .note{margin-top:10px;text-align:center;font-size:14px;color:#cfe6f5;min-height:20px}
 .end{text-align:center;padding:10px}
 .big{font-size:60px}
@@ -172,7 +178,6 @@ var STAGES = [
    {t:'أربع ساعات', ok:true, set:function(){RUN.leaveH=4;}}]}
 ];
 
-/* ============ الخطوة 6: صالة السلامة ============ */
 var SCREEN = [
  { tag:'الخطوة 6: صالة السلامة', type:'single', e:'🛂', q:'الجواز وبطاقة الصعود — وين تحتفظ بيهم؟', o:[
    {t:'في يدي أو جيبي', ok:true},
@@ -220,7 +225,6 @@ function clearScene(){ document.getElementById('scene').innerHTML=''; }
 
 var ACT=STAGES, idx=0, selected=[], busy=false, lastTag='';
 function nextStageIdx(from){ var k=from; while(k<ACT.length && ACT[k].showIf && !ACT[k].showIf()) k++; return k; }
-
 function setTheme(tag){
   var t=''; if(tag.indexOf('الخطوة 1')>=0) t='t1'; else if(tag.indexOf('الخطوة 2')>=0) t='t2'; else if(tag.indexOf('الخطوة 3')>=0) t='t3'; else if(tag.indexOf('الخطوة 4')>=0) t='t4'; else if(tag.indexOf('الخطوة 6')>=0) t='ts';
   document.body.className=t;
@@ -232,7 +236,6 @@ function splash(txt, emoji){
   beep(520,.12); setTimeout(function(){ beep(780,.16); },140);
   setTimeout(function(){ d.style.transition='opacity .4s'; d.style.opacity='0'; setTimeout(function(){ d.remove(); },420); }, 1200);
 }
-
 function render(){
   document.getElementById('score').innerText=SCORE;
   document.getElementById('best').innerText=BEST;
@@ -278,7 +281,6 @@ function confirmMulti(){
   setTimeout(advance, 650);
 }
 
-/* ============ الكاونتر ============ */
 var CQ=[], ci=0;
 function startCounter(){
   document.body.className='tc';
@@ -343,11 +345,9 @@ function counterDone(){
   beep(880,.15);
 }
 
-/* ============ صالة السلامة ============ */
 function startScreen(){
   document.getElementById('end').style.display='none';
-  ACT=SCREEN; idx=0; lastTag=''; RUN.redSaved=RUN.red;
-  document.getElementById('tag').innerText='الخطوة 6: صالة السلامة';
+  ACT=SCREEN; idx=0; lastTag='';
   render();
 }
 function finishScreen(){
@@ -358,7 +358,6 @@ function finishScreen(){
   document.getElementById('end').innerHTML='<div class="big">'+(pass?'🛎️✅':'⛔')+'</div><h2>'+(pass?'خلصت صالة السلامة!':'توقف التفتيش')+'</h2><p class="small">النقاط: <b>'+SCORE+'</b> — أحسن: <b>'+BEST+'</b></p><p class="small">الخطوة الجاية: ضابط الجوازات 🛂 (قريباً)</p><div class="actions"><button class="again" onclick="restart()">🔄 من جديد</button><button class="share" onclick="shareScore()">📢 شارك</button></div>';
   if(pass) beep(880,.15); else beep(240,.3);
 }
-
 function gameOver(){
   clearScene(); document.getElementById('choices').innerHTML='';
   document.getElementById('qcard').style.display='none';
