@@ -218,7 +218,6 @@ var SCREEN = [
    {t:'أتعصّب: أنا شغّال في الأمن براي', ok:false, w:2, trap:'تعصّبت على الضابط بسبب الملاحظة الحمراء'}]}
 ];
 
-/* ============ الخطوة 7: ضابط الجوازات ============ */
 var PASSPORT = [
  { tag:'الخطوة 7: ضابط الجوازات', type:'single', e:'🛂', q:'مديت ليهو الجواز وكرت الصعود — الضابط يعاين صورتك في الجواز، وبعدين يعاين ليك — تعمل شنو؟', o:[
    {t:'أشيل النظارة/القبعة وأبقى هادي وأنظر ليه', ok:true},
@@ -230,7 +229,7 @@ var PASSPORT = [
    {t:'تأشيرة منتهية وإنت ما منتبه', ok:false, w:1, trap:'تأشيرة منتهية على الصفحة'}]},
  { tag:'الخطوة 7: ضابط الجوازات', type:'single', e:'🎫', q:'يعاين كرت الصعود: الجهة الماشي ليها ورقم الرحلة — الاسم مطابق؟', o:[
    {t:'الاسم في الكرت مطابق لاسم الجواز وأسلمو', ok:true},
-   {t:'الاسم ناقص — أمرّره، ما حد بيدري', ok:false, w:1, trap:'الاسم في كرت الصعود ناقص — ومرّرت不同类型ه'},
+   {t:'الاسم ناقص — أمرّره، ما حد بيدري', ok:false, w:1, trap:'الاسم في كرت الصعود ناقص — ومرّرته'},
    {t:'رقم الرحلة مختلف — أسكت', ok:false, w:1, trap:'رقم الرحلة في الكرت مختلف وسكتّ'}]}
 ];
 
@@ -361,7 +360,6 @@ function counterDone(){
   e.innerHTML='<div class="big">🛂✅</div><h2>عدّيت الكاونتر!</h2><p class="small">الخطوة الجاية: صالة السلامة 🛎️</p><div class="actions"><button class="next" onclick="startScreen()">🛎️ صالة السلامة</button></div>';
   beep(880,.15);
 }
-
 function startScreen(){
   document.getElementById('end').style.display='none';
   ACT=SCREEN; idx=0; lastTag='';
@@ -375,8 +373,6 @@ function finishScreen(){
   document.getElementById('end').innerHTML='<div class="big">'+(pass?'🛎️✅':'⛔')+'</div><h2>'+(pass?'خلصت صالة السلامة!':'توقف التفتيش')+'</h2><p class="small">النقاط: <b>'+SCORE+'</b> — أحسن: <b>'+BEST+'</b></p><p class="small">الخطوة الجاية: ضابط الجوازات 🛂</p><div class="actions">'+(pass?'<button class="next" onclick="startPassport()">🛂 ضابط الجوازات</button>':'<button class="again" onclick="restart()">🔄 من جديد</button>')+'</div>';
   if(pass) beep(880,.15); else beep(240,.3);
 }
-
-/* ============ ضابط الجوازات ============ */
 function startPassport(){
   document.getElementById('end').style.display='none';
   ACT=PASSPORT; idx=0; lastTag='';
@@ -391,7 +387,6 @@ function finishPassport(){
   document.getElementById('end').innerHTML='<div class="big">'+(pass?'🛂✅':'⛔')+'</div><h2>'+(pass?'الختم الأخضر!':'توقفت عند الجوازات')+'</h2><p class="small">ثواني صمت… إصبعو على صفحة التأشيرة… وبعدين مسك الختم. وختم ✅</p><p class="small">النقاط: <b>'+SCORE+'</b> — أحسن: <b>'+BEST+'</b></p><p class="small">الخطوة الجاية: الطائرة ✈️ (قريباً)</p><div class="actions"><button class="again" onclick="restart()">🔄 من جديد</button><button class="share" onclick="shareScore()">📢 شارك</button></div>';
   if(pass) beep(880,.2); else beep(240,.3);
 }
-
 function gameOver(){
   clearScene(); document.getElementById('choices').innerHTML='';
   document.getElementById('qcard').style.display='none';
