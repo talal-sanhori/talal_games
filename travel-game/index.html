@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>لعبة المسافر ✈️ - طلال سنهوري</title>
-<meta name="description" content="لعبة المسافر: من التذكرة والتوضيب للكاونتر لصالة السلامة وضابط الجوازات — كل اختيار يتسجل، والحساب عند الموظف.">
+<meta name="description" content="لعبة المسافر: من التذكرة والتوضيب للكاونتر لصالة السلامة — والجوازات للرحلات الخارجية — كل اختيار يتسجل، والحساب عند الموظف.">
 <meta property="og:title" content="✈️ لعبة المسافر">
 <meta property="og:description" content="من التذكرة لكبينة الجوازات — هل تعدّي؟">
 <meta property="og:url" content="https://talal-sanhori.github.io/talal_games/travel-game/">
@@ -370,10 +370,20 @@ function finishScreen(){
   document.getElementById('qcard').style.display='none';
   document.getElementById('end').style.display='block';
   var pass=HEARTS>0;
-  document.getElementById('end').innerHTML='<div class="big">'+(pass?'🛎️✅':'⛔')+'</div><h2>'+(pass?'خلصت صالة السلامة!':'توقف التفتيش')+'</h2><p class="small">النقاط: <b>'+SCORE+'</b> — أحسن: <b>'+BEST+'</b></p><p class="small">الخطوة الجاية: ضابط الجوازات 🛂</p><div class="actions">'+(pass?'<button class="next" onclick="startPassport()">🛂 ضابط الجوازات</button>':'<button class="again" onclick="restart()">🔄 من جديد</button>')+'</div>';
+  var intl=!!RUN.intl;
+  var html='';
+  if(pass){
+    html='<div class="big">🛎️✅</div><h2>خلصت صالة السلامة!</h2><p class="small">النقاط: <b>'+SCORE+'</b> — أحسن: <b>'+BEST+'</b></p>';
+    if(intl){ html+='<p class="small">الخطوة الجاية: ضابط الجوازات 🛂</p><div class="actions"><button class="next" onclick="startPassport()">🛂 ضابط الجوازات</button></div>'; }
+    else { html+='<p class="small">رحلتك داخلية — ما في مرحلة جوازات، الجواز يظهر في الكاونتر كإثبات شخصية فقط. تفضل للطيارة ✈️</p><div class="actions"><button class="again" onclick="restart()">🔄 من جديد</button><button class="share" onclick="shareScore()">📢 شارك</button></div>'; }
+  } else {
+    html='<div class="big">⛔</div><h2>توقف التفتيش</h2><p class="small">كثرت الأخطاء — جرب من جديد</p><div class="actions"><button class="again" onclick="restart()">🔄 من جديد</button></div>';
+  }
+  document.getElementById('end').innerHTML=html;
   if(pass) beep(880,.15); else beep(240,.3);
 }
 function startPassport(){
+  if(!RUN.intl){ finishScreen(); return; }
   document.getElementById('end').style.display='none';
   ACT=PASSPORT; idx=0; lastTag='';
   render();
