@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>لعبة المسافر ✈️ - طلال سنهوري</title>
-<meta name="description" content="لعبة المسافر: من التذكرة والتوضيب للكاونتر لصالة السلامة — كل اختيار يتسجل، والحساب عند الموظف.">
+<meta name="description" content="لعبة المسافر: من التذكرة والتوضيب للكاونتر لصالة السلامة وضابط الجوازات — كل اختيار يتسجل، والحساب عند الموظف.">
 <meta property="og:title" content="✈️ لعبة المسافر">
-<meta property="og:description" content="من التذكرة للكاونتر لصالة السلامة — هل تعدّي؟">
+<meta property="og:description" content="من التذكرة لكبينة الجوازات — هل تعدّي؟">
 <meta property="og:url" content="https://talal-sanhori.github.io/talal_games/travel-game/">
 <meta name="theme-color" content="#0b2540">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>">
@@ -21,6 +21,7 @@ body.t3{background:radial-gradient(circle at 50% 0%,#4a2b7a 0%,#241040 55%,#0d05
 body.t4{background:radial-gradient(circle at 50% 0%,#155e3a 0%,#0a3522 55%,#031a10 100%)}
 body.tc{background:radial-gradient(circle at 50% 0%,#164a68 0%,#0b2540 60%,#061421 100%)}
 body.ts{background:radial-gradient(circle at 50% 0%,#7a1f1f 0%,#3a0c0c 55%,#150303 100%)}
+body.tp{background:radial-gradient(circle at 50% 0%,#1c3f7a 0%,#0d2144 55%,#050f22 100%)}
 .wrap{max-width:540px;margin:0 auto}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .title{font-size:19px;font-weight:900;color:var(--amber)}
@@ -28,7 +29,7 @@ body.ts{background:radial-gradient(circle at 50% 0%,#7a1f1f 0%,#3a0c0c 55%,#1503
 .hud{display:flex;gap:8px;justify-content:space-between;font-size:13px;font-weight:700;color:#cfe6f5;margin-bottom:6px}
 .barBox{background:rgba(255,255,255,.18);border-radius:10px;height:10px;margin-bottom:12px;overflow:hidden}
 .bar{background:linear-gradient(90deg,var(--amber),#ff8a00);height:10px;border-radius:10px;width:0%;transition:width .3s;margin-inline-start:auto}
-.step-tag{font-size:13px;color:#9fd8e8;text-align:center;margin-bottom:8px;font-weight:700;max-width:340px;margin-inline:auto}
+.step-tag{font-size:13px;color:#9fd8e8;text-align:center;margin-bottom:8px;font-weight:700}
 .card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:16px;text-align:center}
 .pop{animation:pop .35s cubic-bezier(.2,1.4,.5,1)}
 @keyframes pop{0%{opacity:0;transform:scale(.86) translateY(10px)}100%{opacity:1;transform:scale(1) translateY(0)}}
@@ -66,6 +67,7 @@ footer a{color:#cfe6f5}
 .speech{position:relative;z-index:4;background:var(--paper);color:#123;border-radius:16px;padding:12px 14px;font-weight:700;font-size:15px;line-height:1.6;margin-top:10px}
 .stamp{position:absolute;top:62px;inset-inline-end:22px;width:86px;height:86px;border-radius:50%;border:5px solid var(--red);color:var(--red);font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;opacity:0;z-index:6;pointer-events:none}
 .stamp.hit{animation:stamp .45s ease-out forwards}
+.stamp.ok{border-color:#1c7a3f;color:#1c7a3f;font-size:13px}
 @keyframes stamp{0%{opacity:0;transform:scale(2.4) rotate(-18deg)}60%{opacity:1;transform:scale(.92) rotate(-11deg)}80%{transform:scale(1.06) rotate(-11deg)}100%{opacity:1;transform:scale(1) rotate(-11deg)}}
 .shake{animation:shk .3s}
 @keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
@@ -216,6 +218,22 @@ var SCREEN = [
    {t:'أتعصّب: أنا شغّال في الأمن براي', ok:false, w:2, trap:'تعصّبت على الضابط بسبب الملاحظة الحمراء'}]}
 ];
 
+/* ============ الخطوة 7: ضابط الجوازات ============ */
+var PASSPORT = [
+ { tag:'الخطوة 7: ضابط الجوازات', type:'single', e:'🛂', q:'مديت ليهو الجواز وكرت الصعود — الضابط يعاين صورتك في الجواز، وبعدين يعاين ليك — تعمل شنو؟', o:[
+   {t:'أشيل النظارة/القبعة وأبقى هادي وأنظر ليه', ok:true},
+   {t:'أتلفت وأبص بعيد', ok:false, w:1, trap:'تلفتّ وانت واقف قدام ضابط الجوازات'},
+   {t:'أبتسم وأحرك راسي', ok:false, w:1, trap:'حركت راسك وانت يتطابق الوش مع الصورة'}]},
+ { tag:'الخطوة 7: ضابط الجوازات', type:'single', e:'📄', q:'فتح صفحة التأشيرة — شنو الصح؟', o:[
+   {t:'التأشيرة بتاعة نفس البلد اللي في كرت الصعود وسارية', ok:true},
+   {t:'أي تأشيرة تمشي — البلد ما يفرق', ok:false, w:1, trap:'التأشيرة من بلد غير الجهة الماشي ليها'},
+   {t:'تأشيرة منتهية وإنت ما منتبه', ok:false, w:1, trap:'تأشيرة منتهية على الصفحة'}]},
+ { tag:'الخطوة 7: ضابط الجوازات', type:'single', e:'🎫', q:'يعاين كرت الصعود: الجهة الماشي ليها ورقم الرحلة — الاسم مطابق؟', o:[
+   {t:'الاسم في الكرت مطابق لاسم الجواز وأسلمو', ok:true},
+   {t:'الاسم ناقص — أمرّره، ما حد بيدري', ok:false, w:1, trap:'الاسم في كرت الصعود ناقص — ومرّرت不同类型ه'},
+   {t:'رقم الرحلة مختلف — أسكت', ok:false, w:1, trap:'رقم الرحلة في الكرت مختلف وسكتّ'}]}
+];
+
 var OFFICER_SVG='<svg viewBox="0 0 120 130"><rect x="18" y="96" width="84" height="34" rx="10" fill="#1b4a63"/><rect x="26" y="104" width="68" height="8" rx="3" fill="#ffb020"/><circle cx="60" cy="56" r="30" fill="#e8b98a"/><path d="M30 44 q30 -26 60 0 v-8 q-30 -22 -60 0z" fill="#16324a"/><rect x="28" y="42" width="64" height="10" rx="5" fill="#16324a"/><rect x="42" y="60" width="14" height="4" rx="2" fill="#22323f"/><rect x="64" y="60" width="14" height="4" rx="2" fill="#22323f"/><path d="M50 76 q10 8 20 0" stroke="#7a3b2b" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
 var PASSENGER_SVG='<svg viewBox="0 0 120 130"><rect x="20" y="100" width="80" height="30" rx="10" fill="#0f6b7a"/><circle cx="60" cy="58" r="28" fill="#d9a273"/><path d="M34 46 q26 -22 52 0 q0 -18 -26 -18 q-26 0 -26 18z" fill="#2b2b2b"/><circle cx="48" cy="60" r="4" fill="#22323f"/><circle cx="72" cy="60" r="4" fill="#22323f"/><path d="M50 76 q10 10 20 0" stroke="#7a3b2b" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
 
@@ -225,7 +243,7 @@ function clearScene(){ document.getElementById('scene').innerHTML=''; }
 var ACT=STAGES, idx=0, selected=[], busy=false, lastTag='';
 function nextStageIdx(from){ var k=from; while(k<ACT.length && ACT[k].showIf && !ACT[k].showIf()) k++; return k; }
 function setTheme(tag){
-  var t=''; if(tag.indexOf('الخطوة 1')>=0) t='t1'; else if(tag.indexOf('الخطوة 2')>=0) t='t2'; else if(tag.indexOf('الخطوة 3')>=0) t='t3'; else if(tag.indexOf('الخطوة 4')>=0) t='t4'; else if(tag.indexOf('الخطوة 6')>=0) t='ts';
+  var t=''; if(tag.indexOf('الخطوة 1')>=0) t='t1'; else if(tag.indexOf('الخطوة 2')>=0) t='t2'; else if(tag.indexOf('الخطوة 3')>=0) t='t3'; else if(tag.indexOf('الخطوة 4')>=0) t='t4'; else if(tag.indexOf('الخطوة 6')>=0) t='ts'; else if(tag.indexOf('الخطوة 7')>=0) t='tp';
   document.body.className=t;
 }
 function splash(txt, emoji){
@@ -240,7 +258,7 @@ function render(){
   document.getElementById('best').innerText=BEST;
   document.getElementById('hearts').innerText='❤️'.repeat(Math.max(HEARTS,0))+'🖤'.repeat(Math.max(3-HEARTS,0));
   if(HEARTS<=0){ return gameOver(); }
-  if(idx>=ACT.length){ return (ACT===SCREEN)? finishScreen() : startCounter(); }
+  if(idx>=ACT.length){ return (ACT===SCREEN)? finishScreen() : (ACT===PASSPORT)? finishPassport() : startCounter(); }
   var s=ACT[idx];
   document.getElementById('bar').style.width=((idx/Math.max(ACT.length,1))*100)+'%';
   document.getElementById('stage').innerText=(s.tag.match(/\d+/)||[1])[0];
@@ -343,6 +361,7 @@ function counterDone(){
   e.innerHTML='<div class="big">🛂✅</div><h2>عدّيت الكاونتر!</h2><p class="small">الخطوة الجاية: صالة السلامة 🛎️</p><div class="actions"><button class="next" onclick="startScreen()">🛎️ صالة السلامة</button></div>';
   beep(880,.15);
 }
+
 function startScreen(){
   document.getElementById('end').style.display='none';
   ACT=SCREEN; idx=0; lastTag='';
@@ -353,9 +372,26 @@ function finishScreen(){
   document.getElementById('qcard').style.display='none';
   document.getElementById('end').style.display='block';
   var pass=HEARTS>0;
-  document.getElementById('end').innerHTML='<div class="big">'+(pass?'🛎️✅':'⛔')+'</div><h2>'+(pass?'خلصت صالة السلامة!':'توقف التفتيش')+'</h2><p class="small">النقاط: <b>'+SCORE+'</b> — أحسن: <b>'+BEST+'</b></p><p class="small">الخطوة الجاية: ضابط الجوازات 🛂 (قريباً)</p><div class="actions"><button class="again" onclick="restart()">🔄 من جديد</button><button class="share" onclick="shareScore()">📢 شارك</button></div>';
+  document.getElementById('end').innerHTML='<div class="big">'+(pass?'🛎️✅':'⛔')+'</div><h2>'+(pass?'خلصت صالة السلامة!':'توقف التفتيش')+'</h2><p class="small">النقاط: <b>'+SCORE+'</b> — أحسن: <b>'+BEST+'</b></p><p class="small">الخطوة الجاية: ضابط الجوازات 🛂</p><div class="actions">'+(pass?'<button class="next" onclick="startPassport()">🛂 ضابط الجوازات</button>':'<button class="again" onclick="restart()">🔄 من جديد</button>')+'</div>';
   if(pass) beep(880,.15); else beep(240,.3);
 }
+
+/* ============ ضابط الجوازات ============ */
+function startPassport(){
+  document.getElementById('end').style.display='none';
+  ACT=PASSPORT; idx=0; lastTag='';
+  render();
+}
+function finishPassport(){
+  document.getElementById('choices').innerHTML='';
+  document.getElementById('qcard').style.display='none';
+  var pass=HEARTS>0;
+  if(pass){ SCORE+=10; saveScore(); }
+  document.getElementById('end').style.display='block';
+  document.getElementById('end').innerHTML='<div class="big">'+(pass?'🛂✅':'⛔')+'</div><h2>'+(pass?'الختم الأخضر!':'توقفت عند الجوازات')+'</h2><p class="small">ثواني صمت… إصبعو على صفحة التأشيرة… وبعدين مسك الختم. وختم ✅</p><p class="small">النقاط: <b>'+SCORE+'</b> — أحسن: <b>'+BEST+'</b></p><p class="small">الخطوة الجاية: الطائرة ✈️ (قريباً)</p><div class="actions"><button class="again" onclick="restart()">🔄 من جديد</button><button class="share" onclick="shareScore()">📢 شارك</button></div>';
+  if(pass) beep(880,.2); else beep(240,.3);
+}
+
 function gameOver(){
   clearScene(); document.getElementById('choices').innerHTML='';
   document.getElementById('qcard').style.display='none';
