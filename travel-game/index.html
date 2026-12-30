@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>لعبة المسافر ✈️ - طلال سنهوري</title>
-<meta name="description" content="لعبة المسافر: 9 مراحل — من شراء التذكرة عالطائرة — إلى صالة الوصول. كل اختيار يتسجل، والحساب عند الموظف.">
+<meta name="description" content="لعبة المسافر: 10 مراحل — من شراء التذكرة إلى بوابة الخروج. كل اختيار يتسجل، والحساب عند الموظف.">
 <meta property="og:title" content="✈️ لعبة المسافر">
-<meta property="og:description" content="من التذكرة لصالة الوصول — هل تعدّي؟">
+<meta property="og:description" content="من التذكرة لبوابة الخروج — هل تعدّي العشر مراحل؟">
 <meta property="og:url" content="https://talal-sanhori.github.io/talal_games/travel-game/">
 <meta name="theme-color" content="#0b2540">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>">
@@ -24,6 +24,7 @@ body.ts{background:radial-gradient(circle at 50% 0%,#7a1f1f 0%,#3a0c0c 55%,#1503
 body.tp{background:radial-gradient(circle at 50% 0%,#1c3f7a 0%,#0d2144 55%,#050f22 100%)}
 body.t8{background:radial-gradient(circle at 50% 0%,#0c4a6e 0%,#062b40 55%,#02141f 100%)}
 body.t9{background:radial-gradient(circle at 50% 0%,#0b5d4a 0%,#063327 55%,#021610 100%)}
+body.t10{background:radial-gradient(circle at 50% 0%,#3b2a6b 0%,#1d1435 55%,#0a0718 100%)}
 .wrap{max-width:540px;margin:0 auto}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .title{font-size:19px;font-weight:900;color:var(--amber)}
@@ -238,7 +239,7 @@ var PASSPORT = [
 var CABIN = [
  { tag:'الخطوة 8: الطائرة', type:'single', e:'🚪', q:'عند باب الطائرة — المضيفة ترحب', o:[
    {t:'أسلم كرت الصعود وأرد التحية', ok:true},
-   {t:'أمرر الكرت وأمشي بدون ما أنتبه', ok:false, w:1, trap:'مرّرقت كرت الصعود بدون ما تنتبه'},
+   {t:'أمرر الكرت وأمشي بدون ما أنتبه', ok:false, w:1, trap:'مرّرت كرت الصعود بدون ما تنتبه'},
    {t:'أحاول أدخل بشنطة كبيرة للكابينة', ok:false, w:2, trap:'حاولت تدخل شنطة كبيرة للكابينة'}]},
  { tag:'الخطوة 8: الطائرة', type:'single', e:'🧳', q:'في الممر — شنطة اليد معاك', o:[
    {t:'أحطها في الإدراج فوق حسب تعليمات المضيفة', ok:true},
@@ -250,7 +251,7 @@ var CABIN = [
    {t:'أقعد في مكان غير مكاني', ok:false, w:1, trap:'قعدت في كرسي غير كرسيك'}]},
  { tag:'الخطوة 8: الطائرة', type:'single', e:'🔒', q:'إشارة «ربط الأحزمة» ولعت', o:[
    {t:'أرجع لكرسي وأربط الحزام', ok:true},
-   {t:'أمشي للحمام عادي', ok:false, w:2, trap:'مشيت والحمام وإشارة الأحزمة مولعة'},
+   {t:'أمشي للحمام عادي', ok:false, w:2, trap:'مشيت للحمام وإشارة الأحزمة مولعة'},
    {t:'«أنا عايز أتمدّد»', ok:false, w:1, trap:'رفضت ترجع كرسيك وإشارة الأحزمة مولعة'}]},
  { tag:'الخطوة 8: الطائرة', type:'single', e:'📵', q:'التلفون قبل الإقلاع', o:[
    {t:'أحطّه على وضع الطيران قبل إغلاق الباب', ok:true},
@@ -275,12 +276,11 @@ var CABIN = [
    {t:'أستنى لما تُطفأ إشارة ربط الأحزمة أو أطلب المضيفة', ok:true},
    {t:'أفتح الإدراج وانا رابط الحزام', ok:false, w:2, trap:'فتحت الإدراج وانت رابط الحزام'},
    {t:'أقوم بسرعة وخفّة وآخد الشنطة', ok:false, w:1, trap:'قمت بسرعة وخفّة في المقصورة'}]},
- { tag:'الخطوة 8: الطائرة', type:'single', e:'🛬', q:'الهبوط — إشارة الأحزمة مولعة والسيارة على المدرج', o:[
+ { tag:'الخطوة 8: الطائرة', type:'single', e:'🛬', q:'الهبوط — إشارة الأحزمة مولعة والطيارة على المدرج', o:[
    {t:'أفضل في الكرسي بالحزام لين تنطفئ الإشارة', ok:true},
    {t:'أقوم أشيل الشنطة قبل التعليمات', ok:false, w:2, trap:'قمت تشيل الشنطة قبل أن تُطفأ إشارة الأحزمة'}]}
 ];
 
-/* ============ الخطوة 9: صالة الوصول ============ */
 var ARRIVALS = [
  { tag:'الخطوة 9: صالة الوصول', type:'single', e:'🚶', q:'نزلت من الطائرة — في الممر', o:[
    {t:'أمشي وراء الصف بهدوء', ok:true},
@@ -319,6 +319,46 @@ var ARRIVALS = [
    {t:'«خلاص، هي شبه شنطتي»', ok:false, w:1, trap:'ما شيكت رقم الشنطة والاسم'}]}
 ];
 
+/* ============ الخطوة 10: بوابة الخروج ============ */
+var EXIT = [
+ { tag:'الخطوة 10: بوابة الخروج', type:'single', e:'🎫', q:'الموظف قال: «تذكرة الحقائب لو سمحت»', o:[
+   {t:'أطلع التاق الملصق معاي وأوريه', ok:true},
+   {t:'«ما عندي — الشنطة دي بتاعي وخلاص»', ok:false, w:2, trap:'ما قدّمت تاق الحقائب للموظف'},
+   {t:'أتوتّر وأقول «الشغلة تعبانة»', ok:false, w:1, trap:'توتّرت عند بوابة الخروج'}]},
+ { tag:'الخطوة 10: بوابة الخروج', type:'single', e:'🔍', q:'الموظف يعاين الشنطة ورقم التاق اللي عليها', o:[
+   {t:'أستنى بهدوء وأخليه يشيك', ok:true},
+   {t:'أزعل وأقول «ما عندكم شغل»', ok:false, w:2, trap:'زعلت من الموظف في بوابة الخروج'},
+   {t:'أقول «أسأل تاني، خلاص»', ok:false, w:1, trap:'استعجلت الموظف في التشييك'}]},
+ { tag:'الخطوة 10: بوابة الخروج', type:'single', e:'🧍', q:'زول غريب: «أنا بشيل الشنطة ليك للباب»', o:[
+   {t:'أرفض وأمشي بنفسي', ok:true},
+   {t:'«أيوه شكراً» وأسلّمو الشنطة', ok:false, w:2, trap:'سلّمت الشنطة لزول غريب'},
+   {t:'أدفع ليه حاجة مقدماً', ok:false, w:1, trap:'دفعت لزول غريب مقدماً'}]},
+ { tag:'الخطوة 10: بوابة الخروج', type:'single', e:'🔦', q:'تفتيش عشوائي عند الباب الأخير', o:[
+   {t:'أفتح الشنطة هادي وأتعاون', ok:true},
+   {t:'أرفض', ok:false, w:2, trap:'رفضت التفتيش العشوائي عند الباب الأخير'},
+   {t:'أنكت: «شمّها سجاير»', ok:false, w:1, trap:'نكتّ عند التفتيش في الباب الأخير'}]},
+ { tag:'الخطوة 10: بوابة الخروج', type:'single', e:'🗣️', q:'الضابط سأل: «شنو الموجود في الشنطة؟»', o:[
+   {t:'جواب صادق باللي فيها', ok:true},
+   {t:'«والله ما أذكر»', ok:false, w:1, trap:'«ما أذكر» جواب غير مقنع للضابط'},
+   {t:'أكتم وأقول «ما بدافع»', ok:false, w:1, trap:'كتمت وما أوضحت محتوى الشنطة'}]},
+ { tag:'الخطوة 10: بوابة الخروج', type:'single', e:'👜', q:'لقيت شنطة/حاجة تشبه حاجاتك على السير', o:[
+   {t:'أسأل الموظف وأطلب المساعدة للتعرف على الشنطة', ok:true},
+   {t:'أنزلها من السير بدون ما أتأكد', ok:false, w:2, trap:'نزّلت شنطة من السير بدون ما تتأكد'}]},
+ { tag:'الخطوة 10: بوابة الخروج', type:'single', e:'🏷️', q:'بعد ما شلت شنطتك من السير — شنو تعمل بتاق الشنطة/الديباجة؟', o:[
+   {t:'أحتفظ بيها معاي لين أخرج', ok:true},
+   {t:'أرميها في سلة الوساخة في الصالة', ok:false, w:1, trap:'رميت تاق/ديباجة الشنطة في سلة الوساخة'}]},
+ { tag:'الخطوة 10: بوابة الخروج', type:'single', e:'🚶‍♂️', q:'باب الخروج — زحمة وناس كتار', o:[
+   {t:'أصفّ وامشي وراء الناس', ok:true},
+   {t:'أزقّ وأغدر', ok:false, w:2, trap:'زققت وغدرت في الصف'},
+   {t:'أجري وأقطع الصف', ok:false, w:1, trap:'قطعت الصف جري'}]},
+ { tag:'الخطوة 10: بوابة الخروج', type:'single', e:'🎟️', q:'كرت الصعود — لسه معاك؟', o:[
+   {t:'أحتفظ بيه لين أخرج (قد يطلبه موظف)', ok:true},
+   {t:'أرميه على السير', ok:false, w:1, trap:'رميت كرت الصعود وهو لسه ممكن يطلبه موظف'}]},
+ { tag:'الخطوة 10: بوابة الخروج', type:'single', e:'✅', q:'آخر تشييك قبل ما تطلع', o:[
+   {t:'أشيك: شنطة، تلفون، جواز، كرت الصعود', ok:true},
+   {t:'أطلع بس وأنا مستعجل', ok:false, w:1, trap:'طلعت مستعجل بدون تشييك'}]}
+];
+
 var OFFICER_SVG='<svg viewBox="0 0 120 130"><rect x="18" y="96" width="84" height="34" rx="10" fill="#1b4a63"/><rect x="26" y="104" width="68" height="8" rx="3" fill="#ffb020"/><circle cx="60" cy="56" r="30" fill="#e8b98a"/><path d="M30 44 q30 -26 60 0 v-8 q-30 -22 -60 0z" fill="#16324a"/><rect x="28" y="42" width="64" height="10" rx="5" fill="#16324a"/><rect x="42" y="60" width="14" height="4" rx="2" fill="#22323f"/><rect x="64" y="60" width="14" height="4" rx="2" fill="#22323f"/><path d="M50 76 q10 8 20 0" stroke="#7a3b2b" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
 var PASSENGER_SVG='<svg viewBox="0 0 120 130"><rect x="20" y="100" width="80" height="30" rx="10" fill="#0f6b7a"/><circle cx="60" cy="58" r="28" fill="#d9a273"/><path d="M34 46 q26 -22 52 0 q0 -18 -26 -18 q-26 0 -26 18z" fill="#2b2b2b"/><circle cx="48" cy="60" r="4" fill="#22323f"/><circle cx="72" cy="60" r="4" fill="#22323f"/><path d="M50 76 q10 10 20 0" stroke="#7a3b2b" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
 
@@ -328,7 +368,7 @@ function clearScene(){ document.getElementById('scene').innerHTML=''; }
 var ACT=STAGES, idx=0, selected=[], busy=false, lastTag='';
 function nextStageIdx(from){ var k=from; while(k<ACT.length && ACT[k].showIf && !ACT[k].showIf()) k++; return k; }
 function setTheme(tag){
-  var t=''; if(tag.indexOf('الخطوة 1')>=0) t='t1'; else if(tag.indexOf('الخطوة 2')>=0) t='t2'; else if(tag.indexOf('الخطوة 3')>=0) t='t3'; else if(tag.indexOf('الخطوة 4')>=0) t='t4'; else if(tag.indexOf('الخطوة 6')>=0) t='ts'; else if(tag.indexOf('الخطوة 7')>=0) t='tp'; else if(tag.indexOf('الخطوة 8')>=0) t='t8'; else if(tag.indexOf('الخطوة 9')>=0) t='t9';
+  var t=''; if(tag.indexOf('الخطوة 1')>=0) t='t1'; else if(tag.indexOf('الخطوة 2')>=0) t='t2'; else if(tag.indexOf('الخطوة 3')>=0) t='t3'; else if(tag.indexOf('الخطوة 4')>=0) t='t4'; else if(tag.indexOf('الخطوة 6')>=0) t='ts'; else if(tag.indexOf('الخطوة 7')>=0) t='tp'; else if(tag.indexOf('الخطوة 8')>=0) t='t8'; else if(tag.indexOf('الخطوة 9')>=0) t='t9'; else if(tag.indexOf('الخطوة 10')>=0) t='t10';
   document.body.className=t;
 }
 function splash(txt, emoji){
@@ -343,7 +383,7 @@ function render(){
   document.getElementById('best').innerText=BEST;
   document.getElementById('hearts').innerText='❤️'.repeat(Math.max(HEARTS,0))+'🖤'.repeat(Math.max(3-HEARTS,0));
   if(HEARTS<=0){ return gameOver(); }
-  if(idx>=ACT.length){ return (ACT===SCREEN)? finishScreen() : (ACT===PASSPORT)? finishPassport() : (ACT===CABIN)? finishCabin() : (ACT===ARRIVALS)? finishArrivals() : startCounter(); }
+  if(idx>=ACT.length){ return (ACT===SCREEN)? finishScreen() : (ACT===PASSPORT)? finishPassport() : (ACT===CABIN)? finishCabin() : (ACT===ARRIVALS)? finishArrivals() : (ACT===EXIT)? finishExit() : startCounter(); }
   var s=ACT[idx];
   document.getElementById('bar').style.width=((idx/Math.max(ACT.length,1))*100)+'%';
   document.getElementById('stage').innerText=(s.tag.match(/\d+/)||[1])[0];
@@ -508,8 +548,22 @@ function finishArrivals(){
   var pass=HEARTS>0;
   if(pass){ SCORE+=15; saveScore(); }
   document.getElementById('end').style.display='block';
-  document.getElementById('end').innerHTML='<div class="big">'+(pass?'🏆':'⛔')+'</div><h2>'+(pass?'خلصت اللعبة!':'توقفت في صالة الوصول')+'</h2><p class="small">النقاط النهائية: <b>'+SCORE+'</b> — أحسن: <b>'+BEST+'</b></p><p class="small">يا سلام على الرحلة كاملة — من التذكرة لصالة الوصول ✈️</p><div class="actions"><button class="again" onclick="restart()">🔄 من جديد</button><button class="share" onclick="shareScore()">📢 شارك</button></div>';
-  if(pass) beep(880,.25); else beep(240,.3);
+  document.getElementById('end').innerHTML='<div class="big">'+(pass?'🛅':'⛔')+'</div><h2>'+(pass?'خلصت صالة الوصول!':'توقفت في صالة الوصول')+'</h2><p class="small">النقاط: <b>'+SCORE+'</b> — أحسن: <b>'+BEST+'</b></p>'+(pass?'<p class="small">الخطوة الجاية: بوابة الخروج 🚪</p><div class="actions"><button class="next" onclick="startExit()">🚪 بوابة الخروج</button></div>':'<div class="actions"><button class="again" onclick="restart()">🔄 من جديد</button></div>');
+  if(pass) beep(880,.2); else beep(240,.3);
+}
+function startExit(){
+  document.getElementById('end').style.display='none';
+  ACT=EXIT; idx=0; lastTag='';
+  render();
+}
+function finishExit(){
+  document.getElementById('choices').innerHTML='';
+  document.getElementById('qcard').style.display='none';
+  var pass=HEARTS>0;
+  if(pass){ SCORE+=20; saveScore(); }
+  document.getElementById('end').style.display='block';
+  document.getElementById('end').innerHTML='<div class="big">'+(pass?'🏆':'⛔')+'</div><h2>'+(pass?'خلصت الرحلة كاملة!':'توقفت عند بوابة الخروج')+'</h2><p class="small">النقاط النهائية: <b>'+SCORE+'</b> — أحسن: <b>'+BEST+'</b></p><p class="small">عشر مراحل — من التذكرة لبوابة الخروج ✈️👑</p><div class="actions"><button class="again" onclick="restart()">🔄 من جديد</button><button class="share" onclick="shareScore()">📢 شارك</button></div>';
+  if(pass) beep(880,.3); else beep(240,.3);
 }
 function gameOver(){
   clearScene(); document.getElementById('choices').innerHTML='';
@@ -527,7 +581,7 @@ function restart(){
   render();
 }
 function shareScore(){
-  var msg='لعبت لعبة المسافر ✈️ وجبت '+SCORE+' نقطة — تقدر تعدي التسع مراحل؟ https://talal-sanhori.github.io/talal_games/travel-game/';
+  var msg='لعبت لعبة المسافر ✈️ وجبت '+SCORE+' نقطة — تقدر تخلص العشر مراحل؟ https://talal-sanhori.github.io/talal_games/travel-game/';
   window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
 }
 var audioCtx=null;
