@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>لعبة المسافر ✈️ - طلال سنهوري</title>
-<meta name="description" content="لعبة المسافر: من التذكرة والتوضيب للكاونتر لصالة السلامة والجوازات والطائرة — كل اختيار يتسجل، والحساب عند الموظف.">
+<meta name="description" content="لعبة المسافر: 9 مراحل — من شراء التذكرة عالطائرة — إلى صالة الوصول. كل اختيار يتسجل، والحساب عند الموظف.">
 <meta property="og:title" content="✈️ لعبة المسافر">
 <meta property="og:description" content="من التذكرة لصالة الوصول — هل تعدّي؟">
 <meta property="og:url" content="https://talal-sanhori.github.io/talal_games/travel-game/">
@@ -23,6 +23,7 @@ body.tc{background:radial-gradient(circle at 50% 0%,#164a68 0%,#0b2540 60%,#0614
 body.ts{background:radial-gradient(circle at 50% 0%,#7a1f1f 0%,#3a0c0c 55%,#150303 100%)}
 body.tp{background:radial-gradient(circle at 50% 0%,#1c3f7a 0%,#0d2144 55%,#050f22 100%)}
 body.t8{background:radial-gradient(circle at 50% 0%,#0c4a6e 0%,#062b40 55%,#02141f 100%)}
+body.t9{background:radial-gradient(circle at 50% 0%,#0b5d4a 0%,#063327 55%,#021610 100%)}
 .wrap{max-width:540px;margin:0 auto}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .title{font-size:19px;font-weight:900;color:var(--amber)}
@@ -234,7 +235,6 @@ var PASSPORT = [
    {t:'رقم الرحلة مختلف — أسكت', ok:false, w:1, trap:'رقم الرحلة في الكرت مختلف وسكتّ'}]}
 ];
 
-/* ============ الخطوة 8: الطائرة ============ */
 var CABIN = [
  { tag:'الخطوة 8: الطائرة', type:'single', e:'🚪', q:'عند باب الطائرة — المضيفة ترحب', o:[
    {t:'أسلم كرت الصعود وأرد التحية', ok:true},
@@ -275,9 +275,48 @@ var CABIN = [
    {t:'أستنى لما تُطفأ إشارة ربط الأحزمة أو أطلب المضيفة', ok:true},
    {t:'أفتح الإدراج وانا رابط الحزام', ok:false, w:2, trap:'فتحت الإدراج وانت رابط الحزام'},
    {t:'أقوم بسرعة وخفّة وآخد الشنطة', ok:false, w:1, trap:'قمت بسرعة وخفّة في المقصورة'}]},
- { tag:'الخطوة 8: الطائرة', type:'single', e:'🛬', q:'الهبوط — إشارة الأحزمة مولعة والسيارة طايبة على المدرج', o:[
+ { tag:'الخطوة 8: الطائرة', type:'single', e:'🛬', q:'الهبوط — إشارة الأحزمة مولعة والسيارة على المدرج', o:[
    {t:'أفضل في الكرسي بالحزام لين تنطفئ الإشارة', ok:true},
    {t:'أقوم أشيل الشنطة قبل التعليمات', ok:false, w:2, trap:'قمت تشيل الشنطة قبل أن تُطفأ إشارة الأحزمة'}]}
+];
+
+/* ============ الخطوة 9: صالة الوصول ============ */
+var ARRIVALS = [
+ { tag:'الخطوة 9: صالة الوصول', type:'single', e:'🚶', q:'نزلت من الطائرة — في الممر', o:[
+   {t:'أمشي وراء الصف بهدوء', ok:true},
+   {t:'أجري وأسبق الناس', ok:false, w:1, trap:'جريت وسبقت الناس في الممر'}]},
+ { tag:'الخطوة 9: صالة الوصول', type:'single', e:'🛂', q:'بوابة الجوازات — ختم الوصول', showIf:function(){return !!RUN.intl;}, o:[
+   {t:'أسلم الجواز وكرت الصعود وآخد ختم الوصول', ok:true},
+   {t:'أمشي بدون ختم', ok:false, w:2, trap:'مشيت بدون ختم الوصول'}]},
+ { tag:'الخطوة 9: صالة الوصول', type:'single', e:'🛄', q:'سير الحقائب — الشنط بدأت تنزل', o:[
+   {t:'أستنى شنطتي وأشيك رقم التاق', ok:true},
+   {t:'آخد أي شنطة شكلها شبه شنطتي', ok:false, w:2, trap:'أخذت شنطة شبيهة بلا ما تشيك التاق'},
+   {t:'أشد شنطة زول تاني', ok:false, w:2, trap:'شددت شنطة زول تاني'}]},
+ { tag:'الخطوة 9: صالة الوصول', type:'single', e:'💥', q:'شنطتك وصلت فيها تلف ظاهر', o:[
+   {t:'أبلّغ موظف الخطوط فوراً وصوّر التلف قبل ما أمشي', ok:true},
+   {t:'أسكت وأخرج', ok:false, w:1, trap:'سكت عن تلف الشنطة وخرجت'},
+   {t:'ألعن الخطوط وأبقى مارق', ok:false, w:1, trap:'لعنت الخطوط ومشيت بدون بلاغ'}]},
+ { tag:'الخطوة 9: صالة الوصول', type:'single', e:'🏷️', q:'لقيت على الشنطة ديباجة الجمارك (لصقة)', o:[
+   {t:'أروح لمكتب الجمارك وأعرّض عليهم الشنطة — هم عايزين يطمنوا شنو جوه، ولو في رسوم بدفع', ok:true},
+   {t:'أنزع الديباجة وأمشي «ما حد شافك»', ok:false, w:2, trap:'نزعت ديباجة الجمارك ومشيت'}]},
+ { tag:'الخطوة 9: صالة الوصول', type:'single', e:'🧳', q:'شنطتك ما نزلت من السير', o:[
+   {t:'أبلّغ مكتب الحقائب المفقودة وأعبّي بلاغ', ok:true},
+   {t:'أمشي وأسكت', ok:false, w:1, trap:'مشيت وسكتّ والشنطة ما نزلت'},
+   {t:'أتخانق مع الموظفين', ok:false, w:2, trap:'تخانقت مع موظفي الحقائب'}]},
+ { tag:'الخطوة 9: صالة الوصول', type:'single', e:'🧾', q:'الجمارك: «عندك حاجة تصرّح بيها؟»', o:[
+   {t:'أصرّح (دهب/عملة/هدايا)', ok:true},
+   {t:'«ما عندي حاجة» وأخبي', ok:false, w:2, trap:'خبيت حاجة واجبة التصريح عن الجمارك'},
+   {t:'أنكت: «في حاجة بس ما بقول»', ok:false, w:1, trap:'نكتّ عند الجمارك'}]},
+ { tag:'الخطوة 9: صالة الوصول', type:'single', e:'🔦', q:'تفتيش عشوائي بعد السير', o:[
+   {t:'أتعاون بهدوء', ok:true},
+   {t:'أرفض', ok:false, w:2, trap:'رفضت التفتيش العشوائي'}]},
+ { tag:'الخطوة 9: صالة الوصول', type:'single', e:'🚕', q:'بره المطار — توصيل', o:[
+   {t:'تاكسي رسمي / تطبيق / حد معروف مستنيك', ok:true},
+   {t:'تاكسي «الشوارع» يلاحقك ويقول «اركب، سعر رخيص»', ok:false, w:1, trap:'ركبت تكسي «الشوارع» اللي لحقك'},
+   {t:'أرمي الشنطة عند تكسي غريب', ok:false, w:2, trap:'رميت الشنطة عند تكسي غريب'}]},
+ { tag:'الخطوة 9: صالة الوصول', type:'single', e:'📋', q:'قبل ما تمشي — تشيك الورق', o:[
+   {t:'أتأكد من رقم الشنطة والاسم', ok:true},
+   {t:'«خلاص، هي شبه شنطتي»', ok:false, w:1, trap:'ما شيكت رقم الشنطة والاسم'}]}
 ];
 
 var OFFICER_SVG='<svg viewBox="0 0 120 130"><rect x="18" y="96" width="84" height="34" rx="10" fill="#1b4a63"/><rect x="26" y="104" width="68" height="8" rx="3" fill="#ffb020"/><circle cx="60" cy="56" r="30" fill="#e8b98a"/><path d="M30 44 q30 -26 60 0 v-8 q-30 -22 -60 0z" fill="#16324a"/><rect x="28" y="42" width="64" height="10" rx="5" fill="#16324a"/><rect x="42" y="60" width="14" height="4" rx="2" fill="#22323f"/><rect x="64" y="60" width="14" height="4" rx="2" fill="#22323f"/><path d="M50 76 q10 8 20 0" stroke="#7a3b2b" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
@@ -289,7 +328,7 @@ function clearScene(){ document.getElementById('scene').innerHTML=''; }
 var ACT=STAGES, idx=0, selected=[], busy=false, lastTag='';
 function nextStageIdx(from){ var k=from; while(k<ACT.length && ACT[k].showIf && !ACT[k].showIf()) k++; return k; }
 function setTheme(tag){
-  var t=''; if(tag.indexOf('الخطوة 1')>=0) t='t1'; else if(tag.indexOf('الخطوة 2')>=0) t='t2'; else if(tag.indexOf('الخطوة 3')>=0) t='t3'; else if(tag.indexOf('الخطوة 4')>=0) t='t4'; else if(tag.indexOf('الخطوة 6')>=0) t='ts'; else if(tag.indexOf('الخطوة 7')>=0) t='tp'; else if(tag.indexOf('الخطوة 8')>=0) t='t8';
+  var t=''; if(tag.indexOf('الخطوة 1')>=0) t='t1'; else if(tag.indexOf('الخطوة 2')>=0) t='t2'; else if(tag.indexOf('الخطوة 3')>=0) t='t3'; else if(tag.indexOf('الخطوة 4')>=0) t='t4'; else if(tag.indexOf('الخطوة 6')>=0) t='ts'; else if(tag.indexOf('الخطوة 7')>=0) t='tp'; else if(tag.indexOf('الخطوة 8')>=0) t='t8'; else if(tag.indexOf('الخطوة 9')>=0) t='t9';
   document.body.className=t;
 }
 function splash(txt, emoji){
@@ -304,7 +343,7 @@ function render(){
   document.getElementById('best').innerText=BEST;
   document.getElementById('hearts').innerText='❤️'.repeat(Math.max(HEARTS,0))+'🖤'.repeat(Math.max(3-HEARTS,0));
   if(HEARTS<=0){ return gameOver(); }
-  if(idx>=ACT.length){ return (ACT===SCREEN)? finishScreen() : (ACT===PASSPORT)? finishPassport() : (ACT===CABIN)? finishCabin() : startCounter(); }
+  if(idx>=ACT.length){ return (ACT===SCREEN)? finishScreen() : (ACT===PASSPORT)? finishPassport() : (ACT===CABIN)? finishCabin() : (ACT===ARRIVALS)? finishArrivals() : startCounter(); }
   var s=ACT[idx];
   document.getElementById('bar').style.width=((idx/Math.max(ACT.length,1))*100)+'%';
   document.getElementById('stage').innerText=(s.tag.match(/\d+/)||[1])[0];
@@ -422,7 +461,7 @@ function finishScreen(){
   if(pass){
     html='<div class="big">🛎️✅</div><h2>خلصت صالة السلامة!</h2><p class="small">النقاط: <b>'+SCORE+'</b> — أحسن: <b>'+BEST+'</b></p>';
     if(intl){ html+='<p class="small">الخطوة الجاية: ضابط الجوازات 🛂</p><div class="actions"><button class="next" onclick="startPassport()">🛂 ضابط الجوازات</button></div>'; }
-    else { html+='<p class="small">رحلتك داخلية — ما في مرحلة جوازات، الجواز يظهر في الكاونتر كإثبات شخصية فقط. تفضل للطائرة ✈️</p><div class="actions"><button class="next" onclick="startCabin()">✈️ الطائرة</button></div>'; }
+    else { html+='<p class="small">رحلتك داخلية — ما في مرحلة جوازات. تفضل للطائرة ✈️</p><div class="actions"><button class="next" onclick="startCabin()">✈️ الطائرة</button></div>'; }
   } else {
     html='<div class="big">⛔</div><h2>توقف التفتيش</h2><p class="small">كثرت الأخطاء — جرب من جديد</p><div class="actions"><button class="again" onclick="restart()">🔄 من جديد</button></div>';
   }
@@ -455,8 +494,22 @@ function finishCabin(){
   var pass=HEARTS>0;
   if(pass){ SCORE+=10; saveScore(); }
   document.getElementById('end').style.display='block';
-  document.getElementById('end').innerHTML='<div class="big">'+(pass?'✈️✅':'⛔')+'</div><h2>'+(pass?'رحلة سالمة!':'توقفت في الطائرة')+'</h2><p class="small">النقاط: <b>'+SCORE+'</b> — أحسن: <b>'+BEST+'</b></p><p class="small">الخطوة الجاية: صالة الوصول 🧳 (قريباً)</p><div class="actions"><button class="again" onclick="restart()">🔄 من جديد</button><button class="share" onclick="shareScore()">📢 شارك</button></div>';
+  document.getElementById('end').innerHTML='<div class="big">'+(pass?'✈️✅':'⛔')+'</div><h2>'+(pass?'رحلة سالمة!':'توقفت في الطائرة')+'</h2><p class="small">النقاط: <b>'+SCORE+'</b> — أحسن: <b>'+BEST+'</b></p>'+(pass?'<p class="small">الخطوة الجاية: صالة الوصول 🧳</p><div class="actions"><button class="next" onclick="startArrivals()">🧳 صالة الوصول</button></div>':'<div class="actions"><button class="again" onclick="restart()">🔄 من جديد</button></div>');
   if(pass) beep(880,.2); else beep(240,.3);
+}
+function startArrivals(){
+  document.getElementById('end').style.display='none';
+  ACT=ARRIVALS; idx=0; lastTag='';
+  render();
+}
+function finishArrivals(){
+  document.getElementById('choices').innerHTML='';
+  document.getElementById('qcard').style.display='none';
+  var pass=HEARTS>0;
+  if(pass){ SCORE+=15; saveScore(); }
+  document.getElementById('end').style.display='block';
+  document.getElementById('end').innerHTML='<div class="big">'+(pass?'🏆':'⛔')+'</div><h2>'+(pass?'خلصت اللعبة!':'توقفت في صالة الوصول')+'</h2><p class="small">النقاط النهائية: <b>'+SCORE+'</b> — أحسن: <b>'+BEST+'</b></p><p class="small">يا سلام على الرحلة كاملة — من التذكرة لصالة الوصول ✈️</p><div class="actions"><button class="again" onclick="restart()">🔄 من جديد</button><button class="share" onclick="shareScore()">📢 شارك</button></div>';
+  if(pass) beep(880,.25); else beep(240,.3);
 }
 function gameOver(){
   clearScene(); document.getElementById('choices').innerHTML='';
@@ -474,7 +527,7 @@ function restart(){
   render();
 }
 function shareScore(){
-  var msg='لعبت لعبة المسافر ✈️ وجبت '+SCORE+' نقطة — تقدر تعدي الكاونتر وصالة السلامة؟ https://talal-sanhori.github.io/talal_games/travel-game/';
+  var msg='لعبت لعبة المسافر ✈️ وجبت '+SCORE+' نقطة — تقدر تعدي التسع مراحل؟ https://talal-sanhori.github.io/talal_games/travel-game/';
   window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
 }
 var audioCtx=null;
